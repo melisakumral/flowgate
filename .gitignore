@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/flowgate
+/flowgate.exe
+*.test
+*.out
+coverage.*
+.DS_Store
