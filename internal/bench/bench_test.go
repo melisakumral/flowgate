@@ -7,7 +7,8 @@ import (
 )
 
 func TestRunMeasuresEveryAlgorithm(t *testing.T) {
-	rs, err := Run(Options{Goroutines: 4, Ops: 2000})
+	// Enough work to register on coarse timers (Windows ticks at ~0.5ms).
+	rs, err := Run(Options{Goroutines: 4, Ops: 50000})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -15,7 +16,7 @@ func TestRunMeasuresEveryAlgorithm(t *testing.T) {
 		t.Fatalf("got %d results", len(rs))
 	}
 	for _, r := range rs {
-		if r.Ops != 8000 || r.Allowed != 8000 || r.Goroutines != 4 {
+		if r.Ops != 200000 || r.Allowed != 200000 || r.Goroutines != 4 {
 			t.Fatalf("%s: %+v", r.Algorithm, r)
 		}
 		if r.Elapsed <= 0 || r.NsPerOp <= 0 || r.OpsPerSec <= 0 || r.Title == "" {
