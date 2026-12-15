@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>flowgate</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-1.5 3-1.5"/><path d="M3 17c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-1.5 3-1.5"/><path d="M3 7c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-1.5 3-1.5"/></symbol>
+    <symbol id="i-bucket" viewBox="0 0 24 24"><path d="M4 7h16l-2 13H6z"/><path d="M5.2 12.5c2.3 1 4.5 1 6.8 0s4.5-1 6.8 0"/><path d="M8 4c0 1 .8 1.6.8 2.4M12 2.5c0 1.2 1 2 1 3"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-7M19 20V8"/></symbol>
+    <symbol id="i-traffic" viewBox="0 0 24 24"><path d="M3 18l4-6 3 3 4-9 3 6 4-2"/><circle cx="14" cy="6" r="1.2"/></symbol>
+    <symbol id="i-results" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16M15 4v16"/></symbol>
+    <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 5 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 8h16"/><path d="M4 8l-2.5 6h5zM20 8l-2.5 6h5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  </svg>
+
+  <div class="ocean" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/overview" aria-label="flowgate home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="bm-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7ff6e6"/><stop offset="1" stop-color="#1f8fd0"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 13h24l-3 21H11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M9.6 22c3.4 1.6 6.8 1.6 10.4 0s7-1.6 10.4 0L29 34H11z" fill="url(#bm-water)"/>
+          <circle cx="20" cy="6.5" r="2.2" fill="#7ff6e6"/>
+          <circle cx="13" cy="8.5" r="1.6" fill="#7ff6e6" opacity=".7"/>
+          <circle cx="35" cy="11" r="1.8" fill="#ff7a66"/>
+        </svg>
+        <span class="brand-name">flow<b>gate</b></span>
+      </a>
+
+      <nav class="nav" aria-label="Pages">
+        <a href="#/overview" data-route="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+        <a href="#/buckets" data-route="buckets"><svg><use href="#i-bucket"/></svg><span>Buckets</span><em class="live-dot" title="live replay"></em></a>
+        <a href="#/compare" data-route="compare"><svg><use href="#i-compare"/></svg><span>Compare</span></a>
+        <a href="#/traffic" data-route="traffic"><svg><use href="#i-traffic"/></svg><span>Traffic profiles</span></a>
+        <a href="#/results" data-route="results"><svg><use href="#i-results"/></svg><span>Results</span></a>
+        <a href="#/about" data-route="about"><svg><use href="#i-about"/></svg><span>About</span></a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="replay-card">
+          <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="18" class="ring-bg"/>
+            <circle cx="22" cy="22" r="18" class="ring-fg" id="replay-ring"/>
+          </svg>
+          <div>
+            <small>Live replay</small>
+            <strong id="replay-profile">waiting</strong>
+            <span id="replay-time">t = 0.0s</span>
+          </div>
+        </div>
+        <button class="theme" id="theme" type="button" aria-label="Toggle light and dark theme">
+          <svg class="t-moon"><use href="#i-moon"/></svg><svg class="t-sun"><use href="#i-sun"/></svg>
+          <span>Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <p id="page-sub">Four rate limiters, one crowd.</p>
+        </div>
+        <div class="chips" id="policy-chips"></div>
+      </header>
+
+      <section class="page" data-page="overview">
+        <div class="hero glass">
+          <div class="hero-copy">
+            <span class="eyebrow">same traffic, four gates</span>
+            <h2>Who lets the crowd through, and at what cost?</h2>
+            <p>flowgate replays synthetic bursts, steady load and waves against a token bucket, a leaky bucket, a fixed window and a sliding window, all held to the same limit on virtual time.</p>
+            <a class="btn" href="#/buckets"><svg><use href="#i-play"/></svg>Watch the buckets</a>
+          </div>
+          <canvas class="hero-canvas" id="hero-canvas" aria-label="Miniature live view of the four buckets"></canvas>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <h3 class="section-title">Algorithms under the burst profile</h3>
+        <div class="algo-grid" id="algo-cards"></div>
+        <div class="split">
+          <div class="glass card">
+            <div class="card-head"><h3>Traffic profiles</h3><a href="#/traffic">details</a></div>
+            <div class="mini-profiles" id="mini-profiles"></div>
+          </div>
+          <div class="glass card">
+            <div class="card-head"><h3>What the race found</h3><a href="#/results">all results</a></div>
+            <ul class="notes" id="overview-notes"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="buckets">
+        <div class="glass stage">
+          <div class="stage-head">
+            <div class="stage-title">
+              <span class="pill" id="stage-profile">burst</span>
+              <span id="stage-caption">Requests fall from the crowd; accepted ones flow out of the bottom, rejected ones spill over the rim.</span>
+            </div>
+            <div class="legend">
+              <span><i class="sw sw-in"></i>arriving</span>
+              <span><i class="sw sw-ok"></i>accepted</span>
+              <span><i class="sw sw-no"></i>rejected</span>
+            </div>
+          </div>
+          <canvas id="bucket-canvas" aria-label="Animated buckets filling and draining as requests arrive"></canvas>
+          <div class="scrub"><div class="scrub-fill" id="scrub-fill"></div><div class="scrub-marks" id="scrub-marks"></div></div>
+        </div>
+        <div class="bucket-stats" id="bucket-stats"></div>
+      </section>
+
+      <section class="page" data-page="compare">
+        <div class="compare">
+          <form class="glass controls" id="controls" autocomplete="off">
+            <h3>Policy</h3>
+            <div class="seg" id="seg-profile" role="radiogroup" aria-label="Traffic profile"></div>
+            <label>Limit <output id="o-limit"></output>
+              <input type="range" id="c-limit" min="1" max="50" value="10"></label>
+            <label>Window
+              <select id="c-window">
+                <option value="500ms">500 ms</option><option value="1s" selected>1 s</option>
+                <option value="2s">2 s</option><option value="5s">5 s</option><option value="10s">10 s</option>
+              </select></label>
+            <label>Burst / queue <output id="o-burst"></output>
+              <input type="range" id="c-burst" min="0" max="100" value="10"></label>
+            <label>Base rate <output id="o-rate"></output>
+              <input type="range" id="c-rate" min="0" max="60" value="0"></label>
+            <label>Seed <input type="number" id="c-seed" min="0" value="1"></label>
+            <p class="hint">Every change re-runs the race on the server. Same seed, same crowd.</p>
+          </form>
+          <div class="compare-out">
+            <div class="metric-grid" id="metric-grid"></div>
+            <div class="glass card">
+              <div class="card-head"><h3>What the backend received</h3><span class="muted" id="served-caption"></span></div>
+              <div id="served-chart" class="chart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="traffic">
+        <div class="profile-grid" id="profile-grid"></div>
+      </section>
+
+      <section class="page" data-page="results">
+        <div class="glass card">
+          <div class="card-head"><h3>Accept rate, overshoot and delay by profile</h3><span class="muted">darker water means more traffic accepted</span></div>
+          <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+        </div>
+        <h3 class="section-title">Winners</h3>
+        <div class="winners" id="winners"></div>
+      </section>
+
+      <section class="page" data-page="about">
+        <div class="about-grid">
+          <div class="glass card about-lead">
+            <span class="eyebrow">what is this</span>
+            <h2>A bouncer at the door, four ways</h2>
+            <p>When thousands of requests arrive at once, a service falls over. A rate limiter is the bouncer at the door: "at most this many per minute". There are several classic ways to count. flowgate runs them side by side against exactly the same crowd so their trade-offs are visible: how much traffic each accepts, how far it lets the backend overshoot the limit and how long requests wait.</p>
+            <p>Everything runs on virtual time. No real network traffic is generated.</p>
+            <h3 class="gloss-title">Reading the numbers</h3>
+            <dl class="gloss">
+              <dt><svg><use href="#i-bolt"/></svg>Accepted</dt><dd>Share of arriving requests the limiter let in.</dd>
+              <dt><svg><use href="#i-scale"/></svg>Overshoot</dt><dd>Most requests the backend saw in any window-long span, divided by the limit. 1.00x is perfect; 2.00x means the limit was briefly doubled.</dd>
+              <dt><svg><use href="#i-clock"/></svg>p95 delay</dt><dd>How long accepted requests waited in a queue. Only the leaky bucket queues.</dd>
+              <dt><svg><use href="#i-shield"/></svg>Lockout</dt><dd>Longest stretch in which every request was turned away.</dd>
+            </dl>
+          </div>
+          <div class="glass card">
+            <h3>Use it as a library</h3>
+            <pre class="code"><code>import "github.com/melisakumral/flowgate/limiter"
+
+perClient := limiter.NewKeyed(func() limiter.Limiter {
+    return limiter.NewTokenBucket(100, time.Minute, 20)
+})
+http.Handle("/api/", limiter.Middleware(perClient, limiter.RemoteIP, api))</code></pre>
+          </div>
+          <div class="glass card">
+            <h3>Commands</h3>
+            <dl class="cmds">
+              <dt>flowgate race</dt><dd>run all four algorithms on one profile and compare</dd>
+              <dt>flowgate profile</dt><dd>describe the traffic profiles and their shape</dd>
+              <dt>flowgate bench</dt><dd>measure Take calls per second under contention</dd>
+              <dt>flowgate serve</dt><dd>this dashboard, on 127.0.0.1 only</dd>
+            </dl>
+            <p class="muted" id="about-version"></p>
+          </div>
+        </div>
+        <h3 class="section-title">The four algorithms</h3>
+        <div class="explain-grid" id="explain-grid"></div>
+      </section>
+
+      <div class="empty glass" id="empty" hidden>
+        <svg viewBox="0 0 160 120" aria-hidden="true" class="empty-art">
+          <path d="M40 40h80l-10 66H50z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M46 84c11 5 23 5 34 0s23-5 34 0" fill="none" stroke="var(--aqua)" stroke-width="3" stroke-dasharray="4 6"/>
+          <path d="M80 10c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18z" fill="var(--aqua)" opacity=".8"/>
+          <circle cx="128" cy="34" r="4" fill="var(--coral)"/>
+          <circle cx="138" cy="48" r="3" fill="var(--coral)" opacity=".6"/>
+        </svg>
+        <h3 id="empty-title">Nothing to show yet</h3>
+        <p id="empty-text">The dashboard could not load its data.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="charts.js"></script>
+  <script src="buckets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
